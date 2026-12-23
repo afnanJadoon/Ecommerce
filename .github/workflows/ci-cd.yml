@@ -49,6 +49,8 @@ jobs:
         run: |
           cp .env.example .env
           docker compose up -d --build
+      - name: Make script executable
+        run: chmod +x ./scripts/smoke-test.sh    
       - name: Smoke test
         run: bash ./scripts/smoke-test.sh http://localhost:8080
       - name: Show logs if something failed
